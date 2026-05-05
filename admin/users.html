@@ -108,7 +108,8 @@
             </tbody>
           </table>
         </div>
-        <div style="font-size:11px;color:var(--muted);margin-top:8px">Total: 218 user terdaftar &mdash; Menampilkan 6
+        <div id="users-pagination" style="display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:10px;flex-wrap:wrap"></div>
+        <div id="users-summary" style="font-size:11px;color:var(--muted);margin-top:8px">Total: 218 user terdaftar &mdash; Menampilkan 6
           data terakhir</div>
       </div>
     </div>
@@ -118,6 +119,75 @@
   <script>
     renderAdminSidebar('users');
     renderAdminTopbar('Data User', false);
+
+    const rowsPerPage = 4;
+    const totalUsers = 218;
+    const tbody = document.querySelector('.tbl tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const paginationWrap = document.getElementById('users-pagination');
+    const summaryEl = document.getElementById('users-summary');
+    const totalPages = Math.max(1, Math.ceil(rows.length / rowsPerPage));
+    let currentPage = 1;
+
+    function showPage(page) {
+      currentPage = Math.min(Math.max(page, 1), totalPages);
+
+      rows.forEach((row, index) => {
+        const start = (currentPage - 1) * rowsPerPage;
+        const end = start + rowsPerPage;
+        row.style.display = index >= start && index < end ? '' : 'none';
+      });
+
+      renderPagination();
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const start = (currentPage - 1) * rowsPerPage + 1;
+      const end = Math.min(currentPage * rowsPerPage, rows.length);
+      summaryEl.innerHTML = `Total: ${totalUsers} user terdaftar &mdash; Menampilkan ${start}-${end} dari ${rows.length} data terbaru`;
+    }
+
+    function renderPagination() {
+      paginationWrap.innerHTML = '';
+
+      const prevBtn = document.createElement('button');
+      prevBtn.className = 'btn btn-sm';
+      prevBtn.type = 'button';
+      prevBtn.textContent = 'Prev';
+      prevBtn.disabled = currentPage === 1;
+      prevBtn.style.opacity = currentPage === 1 ? '0.5' : '1';
+      prevBtn.style.cursor = currentPage === 1 ? 'not-allowed' : 'pointer';
+      prevBtn.onclick = () => showPage(currentPage - 1);
+      paginationWrap.appendChild(prevBtn);
+
+      for (let page = 1; page <= totalPages; page++) {
+        const pageBtn = document.createElement('button');
+        pageBtn.className = 'btn btn-sm';
+        pageBtn.type = 'button';
+        pageBtn.textContent = page;
+        pageBtn.onclick = () => showPage(page);
+
+        if (page === currentPage) {
+          pageBtn.style.background = 'var(--text)';
+          pageBtn.style.color = '#fff';
+        }
+
+        paginationWrap.appendChild(pageBtn);
+      }
+
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'btn btn-sm';
+      nextBtn.type = 'button';
+      nextBtn.textContent = 'Next';
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.style.opacity = currentPage === totalPages ? '0.5' : '1';
+      nextBtn.style.cursor = currentPage === totalPages ? 'not-allowed' : 'pointer';
+      nextBtn.onclick = () => showPage(currentPage + 1);
+      paginationWrap.appendChild(nextBtn);
+    }
+
+    showPage(1);
   </script>
 </body>
 
