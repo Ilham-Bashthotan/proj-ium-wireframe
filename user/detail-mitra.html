@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Mitra — Telkom Career Hub</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <div id="user-app" style="display:flex;flex-direction:column;min-height:100vh;width:100%">
+    <div id="navbar-placeholder"></div>
+
+    <div class="public-content">
+      <div class="page-container">
+        <div style="margin-bottom:16px">
+          <a href="mitra.html" class="btn btn-sm">← Kembali ke Mitra</a>
+        </div>
+        
+        <div class="card" style="margin-bottom:20px">
+          <div style="display:flex; gap:20px; align-items:center;">
+            <div class="logo-icon" style="width:80px; height:80px; border-radius:12px; font-size:24px;">TLK</div>
+            <div>
+              <div style="font-size:20px; font-weight:700; margin-bottom:4px">PT Telkom Indonesia (Persero) Tbk</div>
+              <div style="font-size:13px; color:var(--muted)">Telekomunikasi · Bandung, Indonesia</div>
+              <div style="margin-top:10px;">
+                <span class="pill">Mitra Resmi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="loker-grid">
+          <aside>
+            <div class="card">
+              <div class="detail-section-title">Tentang Perusahaan</div>
+              <p style="font-size:12px; line-height:1.6; color:#444;">
+                Telkom Indonesia adalah perusahaan informasi dan komunikasi serta penyedia jasa dan jaringan telekomunikasi terbesar di Indonesia. Telkom melayani jutaan pelanggan di seluruh Indonesia dengan rangkaian lengkap jasa telekomunikasi.
+              </p>
+              <div class="detail-section" style="margin-top:16px">
+                <div class="detail-row">
+                  <span class="detail-key" style="width:110px; min-width:110px;">Sektor Industri</span>
+                  <span class="detail-val">Telekomunikasi</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-key" style="width:110px; min-width:110px;">Status Mitra</span>
+                  <span class="detail-val">Mitra Resmi SMK Telkom</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-key" style="width:110px; min-width:110px;">Website Resmi</span>
+                  <span class="detail-val"><a href="#" style="color:var(--text); text-decoration:underline;">www.telkom.co.id</a></span>
+                </div>
+              </div>
+            </div>
+          </aside>
+          
+          <main>
+            <div style="font-size:14px; font-weight:700; margin-bottom:12px">Lowongan di PT Telkom Indonesia</div>
+            
+            <div class="job-card" onclick="return guardNav(event, 'detail-lowongan.html')" style="cursor:pointer">
+              <div class="job-card-header">
+                <div>
+                  <div class="job-title">Frontend Developer</div>
+                  <div class="job-company">PT Telkom Indonesia</div>
+                </div><span class="pill">PPLG</span>
+              </div>
+              <div class="job-meta">
+                <span class="job-tag">Full Time</span>
+                <span class="job-tag">Bandung</span>
+                <span class="job-tag">Rp 3jt - 8jt</span>
+              </div>
+            </div>
+
+            <div class="job-card" onclick="return guardNav(event, 'detail-lowongan.html')" style="cursor:pointer">
+              <div class="job-card-header">
+                <div>
+                  <div class="job-title">UI/UX Designer Intern</div>
+                  <div class="job-company">PT Telkom Indonesia</div>
+                </div><span class="pill">DKV</span>
+              </div>
+              <div class="job-meta">
+                <span class="job-tag">Internship</span>
+                <span class="job-tag">Remote</span>
+                <span class="job-tag">Uang Saku</span>
+              </div>
+            </div>
+
+            <div class="job-card" onclick="return guardNav(event, 'detail-lowongan.html')" style="cursor:pointer">
+              <div class="job-card-header">
+                <div>
+                  <div class="job-title">Backend Engineer (Node.js)</div>
+                  <div class="job-company">PT Telkom Indonesia</div>
+                </div><span class="pill">PPLG</span>
+              </div>
+              <div class="job-meta">
+                <span class="job-tag">Full Time</span>
+                <span class="job-tag">Jakarta</span>
+                <span class="job-tag">Rp 6jt - 12jt</span>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+  </div>
+
+  <script src="nav.js"></script>
+  <script>
+    renderUserNav('mitra');
+    renderUserFooter();
+    if (!isLoggedIn()) { window.location.href = 'home.html'; }
+  </script>
+</body>
+
+</html>

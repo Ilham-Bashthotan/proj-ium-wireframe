@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Lowongan - Telkom Career Hub</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="shell">
+    <div id="sidebar-placeholder"></div>
+    <div class="main">
+      <div id="topbar-placeholder"></div>
+      
+      <div class="content">
+        <div class="action-row" style="margin-bottom: 20px;">
+          <a href="lowongan.html" class="btn">&larr; Kembali ke Daftar</a>
+          <h2 class="topbar-title">Edit Lowongan</h2>
+        </div>
+
+        <div class="card">
+          <div class="grid-2">
+            <div class="form-row">
+              <label class="form-label">Judul Lowongan</label>
+              <input type="text" class="form-input" value="Frontend Developer">
+            </div>
+            <div class="form-row">
+              <label class="form-label">Nama Perusahaan / Mitra</label>
+              <input type="text" class="form-input" value="PT Telkom Indonesia">
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="form-row">
+              <label class="form-label">Kategori / Jurusan</label>
+              <select class="form-select">
+                <option selected>PPLG</option>
+                <option>TJKT</option>
+                <option>DKV</option>
+                <option>Animasi</option>
+                <option>Broadcasting</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label class="form-label">Lokasi</label>
+              <input type="text" class="form-input" value="Bandung, Jawa Barat">
+            </div>
+            <div class="form-row">
+              <label class="form-label">Deadline Pendaftaran</label>
+              <input type="date" class="form-input" value="2026-05-30">
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="form-row">
+              <label class="form-label">Tipe Pekerjaan</label>
+              <select class="form-select">
+                <option selected>Full-time</option>
+                <option>Part-time</option>
+                <option>Internship</option>
+                <option>Contract</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label class="form-label">Gaji (Opsional)</label>
+              <input type="text" class="form-input" value="Negotiable">
+            </div>
+            <div class="form-row">
+              <label class="form-label">Status Lowongan</label>
+              <select class="form-select">
+                <option selected>Aktif</option>
+                <option>Draft</option>
+                <option>Tutup</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-top: 10px;">
+            <label class="form-label">Deskripsi Pekerjaan & Kualifikasi</label>
+            <textarea class="form-input" style="height: 400px; resize: vertical; padding: 12px; line-height: 1.6;">PT Telkom Indonesia membuka kesempatan bagi talenta terbaik untuk bergabung sebagai Frontend Developer.
+
+Tanggung Jawab:
+- Mengembangkan antarmuka pengguna yang responsif.
+- Berkolaborasi dengan tim backend untuk integrasi API.
+- Memastikan performa aplikasi web yang optimal.
+
+Kualifikasi:
+- Menguasai HTML, CSS, dan JavaScript.
+- Memahami framework React atau Vue adalah nilai tambah.
+- Lulusan PPLG SMK Telkom.
+- Memiliki portfolio yang relevan.</textarea>
+          </div>
+
+          <div class="form-section" style="display:flex; justify-content: flex-end; gap: 8px; margin-top: 20px;">
+             <a href="lowongan.html" class="btn">Batal</a>
+             <button class="btn btn-primary" style="background: var(--text); color: #fff;" onclick="alert('Perubahan berhasil disimpan!')">Simpan Perubahan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="nav.js"></script>
+  <script>
+    renderAdminSidebar('lowongan');
+    renderAdminTopbar('Edit Lowongan');
+  </script>
+</body>
+</html>

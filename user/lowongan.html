@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semua Lowongan — Telkom Career Hub</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <div id="user-app" style="display:flex;flex-direction:column;min-height:100vh;width:100%">
+    <div id="navbar-placeholder"></div>
+
+    <div class="public-content">
+      <div class="page-container">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px">Semua Lowongan Kerja</div>
+        <div class="loker-grid">
+          <aside class="sidebar-box">
+            <div class="sidebar-title">Filter Lowongan</div>
+            <div class="sidebar-group">
+              <label class="sidebar-label">Keyword</label>
+              <input class="form-input" placeholder="Cari posisi, perusahaan...">
+            </div>
+            <div class="sidebar-group">
+              <label class="sidebar-label">Jurusan</label>
+              <div class="sidebar-list">
+                <button class="sidebar-link active" type="button">Semua Jurusan</button>
+                <button class="sidebar-link" type="button">DKV</button>
+                <button class="sidebar-link" type="button">Animasi</button>
+                <button class="sidebar-link" type="button">TJKT</button>
+                <button class="sidebar-link" type="button">PPLG</button>
+              </div>
+            </div>
+            <div class="sidebar-group">
+              <label class="sidebar-label">Lokasi</label>
+              <select class="form-select">
+                <option>Semua Lokasi</option>
+                <option>Bandung</option>
+                <option>Jakarta</option>
+                <option>Remote</option>
+                <option>Surabaya</option>
+              </select>
+            </div>
+            <div class="sidebar-group">
+              <label class="sidebar-label">Tipe Pekerjaan</label>
+              <div class="sidebar-list">
+                <button class="sidebar-link" type="button">Full Time</button>
+                <button class="sidebar-link" type="button">Part Time</button>
+                <button class="sidebar-link" type="button">Contract</button>
+                <button class="sidebar-link" type="button">Internship</button>
+              </div>
+            </div>
+            <div class="sidebar-group">
+              <label class="sidebar-label">Rentang Gaji</label>
+              <select class="form-select">
+                <option>Semua Gaji</option>
+                <option>&lt; Rp 3.000.000</option>
+                <option>Rp 3.000.000 - 6.000.000</option>
+                <option>&gt; Rp 6.000.000</option>
+              </select>
+            </div>
+            <div class="sidebar-group">
+              <div class="btn btn-primary btn-block">Terapkan Filter</div>
+            </div>
+          </aside>
+          <main>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Menampilkan 5 lowongan dari total 42
+              lowongan aktif</div>
+            <div class="job-card" onclick="return guardNav(event, 'detail-lowongan.html', this)" style="cursor:pointer">
+              <div class="job-card-header">
+                <div>
+                  <div class="job-title">Frontend Developer</div>
+                  <div class="job-company">PT Telkom Indonesia</div>
+                </div><span class="pill">PPLG</span>
+              </div>
+              <div class="job-meta"><span class="job-tag">Full Time</span><span class="job-tag">Bandung</span><span
+                  class="job-tag">Rp 3.000.000 - 8.000.000</span></div>
+              <div style="font-size:11px;color:var(--muted);margin:6px 0"><b>Kualifikasi:</b> HTML, CSS, JavaScript,
+                React dasar. Portofolio wajib.</div>
+              <div style="font-size:11px;color:var(--muted)"><b>Deadline:</b> 30 Mei 2026</div>
+            </div>
+            <div class="job-card" onclick="return guardNav(event, 'detail-lowongan.html', this)" style="cursor:pointer">
+              <div class="job-card-header">
+                <div>
+                  <div class="job-title">Network Engineer</div>
+                  <div class="job-company">PT Indosat Ooredoo</div>
+                </div><span class="pill">TJKT</span>
+              </div>
+              <div class="job-meta"><span class="job-tag">Full Time</span><span class="job-tag">Jakarta</span><span
+                  class="job-tag">Rp 4.500.000 - 9.000.000</span></div>
+              <div style="font-size:11px;color:var(--muted);margin:6px 0"><b>Kualifikasi:</b> Jaringan, routing,
+                pengalaman Cisco/Juniper.</div>
+              <div style="font-size:11px;color:var(--muted)"><b>Deadline:</b> 20 Mei 2026</div>
+            </div>
+            <div class="job-card" onclick="return guardNav(event, 'detail-lowongan.html', this)" style="cursor:pointer">
+              <div class="job-card-header">
+                <div>
+                  <div class="job-title">Motion Designer</div>
+                  <div class="job-company">CV Kreatif Nusantara</div>
+                </div><span class="pill">Animasi</span>
+              </div>
+              <div class="job-meta"><span class="job-tag">Part Time</span><span class="job-tag">Remote</span><span
+                  class="job-tag">Rp 2.500.000 - 5.000.000</span></div>
+              <div style="font-size:11px;color:var(--muted);margin:6px 0"><b>Kualifikasi:</b> After Effects, Cinema 4D,
+                portofolio motion.</div>
+              <div style="font-size:11px;color:var(--muted)"><b>Deadline:</b> 25 Mei 2026</div>
+            </div>
+            <div class="job-card" onclick="return guardNav(event, 'detail-lowongan.html', this)" style="cursor:pointer">
+              <div class="job-card-header">
+                <div>
+                  <div class="job-title">Graphic Designer</div>
+                  <div class="job-company">Agency XYZ</div>
+                </div><span class="pill">DKV</span>
+              </div>
+              <div class="job-meta"><span class="job-tag">Contract</span><span class="job-tag">Bandung</span><span
+                  class="job-tag">Rp 2.000.000 - 4.000.000</span></div>
+              <div style="font-size:11px;color:var(--muted);margin:6px 0"><b>Kualifikasi:</b> Adobe Illustrator,
+                Photoshop, portofolio desain.</div>
+              <div style="font-size:11px;color:var(--muted)"><b>Deadline:</b> 10 Jun 2026</div>
+            </div>
+            <div class="job-card" onclick="return guardNav(event, 'detail-lowongan.html', this)" style="cursor:pointer">
+              <div class="job-card-header">
+                <div>
+                  <div class="job-title">IT Support Intern</div>
+                  <div class="job-company">PT Digital Nusantara</div>
+                </div><span class="pill">TJKT</span>
+              </div>
+              <div class="job-meta"><span class="job-tag">Internship</span><span class="job-tag">Surabaya</span><span
+                  class="job-tag">Rp 1.500.000 (uang saku)</span></div>
+              <div style="font-size:11px;color:var(--muted);margin:6px 0"><b>Kualifikasi:</b> Troubleshooting
+                hardware/software, jaringan dasar.</div>
+              <div style="font-size:11px;color:var(--muted)"><b>Deadline:</b> 15 Jun 2026</div>
+            </div>
+            <div style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:24px; padding-top:16px; border-top:1px solid var(--line);">
+              <button class="btn btn-sm" disabled style="opacity:0.5; cursor:not-allowed;">&larr; Prev</button>
+              <button class="btn btn-sm" style="background:var(--text); color:#fff; border-color:var(--text);">1</button>
+              <button class="btn btn-sm">2</button>
+              <button class="btn btn-sm">3</button>
+              <span style="color:var(--muted); font-size:12px; padding:0 4px;">...</span>
+              <button class="btn btn-sm">9</button>
+              <button class="btn btn-sm">Next &rarr;</button>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+  </div>
+
+  <script src="nav.js"></script>
+  <script>
+    renderUserNav('lowongan');
+    renderUserFooter();
+    // if (!isLoggedIn()) { window.location.href = 'home.html'; } // Removed to allow guest access to list
+    document.querySelectorAll('.sidebar-link').forEach(btn => {
+      btn.addEventListener('click', function () {
+        this.closest('.sidebar-list').querySelectorAll('.sidebar-link').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+
+</html>

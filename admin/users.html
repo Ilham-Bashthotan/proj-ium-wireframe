@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data User — Telkom Career Hub Admin</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <div class="shell">
+    <div id="sidebar-placeholder"></div>
+    <div class="main">
+      <div id="topbar-placeholder"></div>
+      <div class="content">
+        <div class="annotation" style="margin-bottom:12px">Data user yang telah mendaftar. Admin hanya dapat melihat
+          data, bukan mengubah. Reset password dikirim otomatis via email (UC11).</div>
+        <div class="search-row">
+          <input class="search-input" placeholder="Cari nama / email...">
+          <select class="select-input" style="width:130px">
+            <option>Semua User</option>
+            <option>Alumni</option>
+            <option>Non-Alumni</option>
+          </select>
+          <select class="select-input" style="width:150px">
+            <option>Semua Status Kerja</option>
+            <option>Pernah Bekerja</option>
+            <option>Belum Bekerja</option>
+          </select>
+          <div class="btn">Filter</div>
+        </div>
+        <div class="card" style="padding:0">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>No. HP</th>
+                <th>Alumni?</th>
+                <th>Pernah Bekerja?</th>
+                <th>Tempat Kerja</th>
+                <th>Terdaftar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Reza Aditya</td>
+                <td>reza@gmail.com</td>
+                <td>081234567890</td>
+                <td><span class="pill">Ya</span></td>
+                <td><span class="pill">Ya</span></td>
+                <td>PT Telkom</td>
+                <td>01 Jan 2026</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Sari Dewi</td>
+                <td>sari@yahoo.com</td>
+                <td>089876543210</td>
+                <td><span class="pill">Ya</span></td>
+                <td><span class="pill">Tidak</span></td>
+                <td>&mdash;</td>
+                <td>03 Feb 2026</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Budi Santoso</td>
+                <td>budi@gmail.com</td>
+                <td>082211334455</td>
+                <td><span class="pill" style="color:#666;border-color:#999">Tidak</span></td>
+                <td><span class="pill">Ya</span></td>
+                <td>Freelance</td>
+                <td>10 Mar 2026</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Annisa Rahayu</td>
+                <td>annisa@gmail.com</td>
+                <td>085311223344</td>
+                <td><span class="pill">Ya</span></td>
+                <td><span class="pill">Ya</span></td>
+                <td>CV Kreatif Nusantara</td>
+                <td>15 Mar 2026</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Doni Firmansyah</td>
+                <td>doni@hotmail.com</td>
+                <td>087712345678</td>
+                <td><span class="pill">Ya</span></td>
+                <td><span class="pill">Tidak</span></td>
+                <td>&mdash;</td>
+                <td>20 Apr 2026</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>Mega Pratiwi</td>
+                <td>mega.pratiwi@gmail.com</td>
+                <td>081387654321</td>
+                <td><span class="pill" style="color:#666;border-color:#999">Tidak</span></td>
+                <td><span class="pill">Tidak</span></td>
+                <td>&mdash;</td>
+                <td>02 Mei 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">Total: 218 user terdaftar &mdash; Menampilkan 6
+          data terakhir</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="nav.js"></script>
+  <script>
+    renderAdminSidebar('users');
+    renderAdminTopbar('Data User', false);
+  </script>
+</body>
+
+</html>

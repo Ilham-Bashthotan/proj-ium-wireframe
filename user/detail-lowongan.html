@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Lowongan — Telkom Career Hub</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <div id="user-app" style="display:flex;flex-direction:column;min-height:100vh;width:100%">
+    <div id="navbar-placeholder"></div>
+
+    <div class="public-content">
+      <div class="page-container">
+        <div style="margin-bottom:16px">
+          <a href="lowongan.html" class="btn btn-sm">← Kembali ke Lowongan</a>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+            <div>
+              <div style="font-size:18px;font-weight:700;color:#111">Frontend Developer</div>
+              <div style="font-size:13px;color:var(--muted)">PT Telkom Indonesia</div>
+            </div>
+            <span class="pill" style="font-size:12px;padding:4px 10px">PPLG</span>
+          </div>
+          <div class="job-meta" style="margin-bottom:20px">
+            <span class="job-tag" style="font-size:11px;padding:4px 8px">Full Time</span>
+            <span class="job-tag" style="font-size:11px;padding:4px 8px">Bandung</span>
+            <span class="job-tag" style="font-size:11px;padding:4px 8px">Rp 3.000.000 - 8.000.000</span>
+          </div>
+          <div class="detail-section">
+            <div class="detail-section-title">Deskripsi Pekerjaan</div>
+            <div style="font-size:12px;color:#333;line-height:1.6">Kami sedang mencari Frontend Developer yang antusias
+              untuk bergabung dengan tim kami di PT Telkom Indonesia. Anda akan bertanggung jawab untuk membangun
+              antarmuka pengguna yang responsif dan berkualitas tinggi.</div>
+          </div>
+          <div class="detail-section">
+            <div class="detail-section-title">Kualifikasi</div>
+            <ul style="font-size:12px;color:#333;line-height:1.8;padding-left:16px">
+              <li>Lulusan SMK Telkom (Jurusan PPLG diutamakan).</li>
+              <li>Menguasai HTML5, CSS3, dan JavaScript modern (ES6+).</li>
+              <li>Memahami dasar-dasar library React atau Vue.</li>
+              <li>Mampu bekerja dalam tim dan memiliki kemauan belajar yang tinggi.</li>
+              <li>Memiliki portofolio proyek web yang bisa ditunjukkan.</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <div class="detail-section-title">Informasi Tambahan</div>
+            <div class="detail-row"><span class="detail-key">Deadline Pendaftaran</span><span class="detail-val">30 Mei
+                2026</span></div>
+            <div class="detail-row"><span class="detail-key">Tunjangan</span><span class="detail-val">BPJS, Uang Makan,
+                Transport</span></div>
+            <div class="detail-row"><span class="detail-key">Sumber</span><span class="detail-val">PT Telkom Indonesia
+                (Manual)</span></div>
+          </div>
+          <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line)">
+            <div class="annotation" style="margin-bottom:12px;display:block">Klik tombol di bawah untuk melanjutkan ke
+              portal rekrutmen resmi Telkom</div>
+            <a href="" target="_blank" class="btn btn-primary" style="padding:10px 20px">Lamar Sekarang →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+  </div>
+
+  <script src="nav.js"></script>
+  <script>
+    renderUserNav('lowongan');
+    renderUserFooter();
+    if (!isLoggedIn()) { window.location.href = 'home.html'; }
+  </script>
+</body>
+
+</html>

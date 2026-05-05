@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telkom Career Hub — Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ===================== LOGIN ===================== -->
+  <div id="login-fullscreen" class="active">
+    <div class="login-card">
+      <div style="text-align:center;margin-bottom:24px">
+        <div class="logo-icon" style="width:48px;height:48px;margin:0 auto 12px;border-radius:12px;font-size:14px">TCH
+        </div>
+        <div style="font-size:16px;font-weight:700">Telkom Career Hub</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">Portal Lowongan Kerja SMK Telkom Bandung</div>
+      </div>
+
+      <!-- Tab switcher -->
+      <div style="display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:20px">
+        <button id="tab-admin" onclick="switchTab('admin')"
+          style="flex:1;padding:8px;font-size:12px;font-weight:600;border:none;cursor:pointer;background:#185fa5;color:#fff">Admin</button>
+        <button id="tab-user" onclick="switchTab('user')"
+          style="flex:1;padding:8px;font-size:12px;font-weight:600;border:none;cursor:pointer;background:#fff;color:var(--muted)">User
+          / Alumni</button>
+      </div>
+
+      <!-- Admin Login Form -->
+      <div id="form-admin">
+        <div class="form-row">
+          <label class="form-label">Email Admin</label>
+          <input class="form-input" placeholder="admin@smktelkom.sch.id" id="admin-email">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" placeholder="••••••••" id="admin-password">
+        </div>
+        <div style="margin-bottom:10px">
+          <div class="btn btn-primary btn-block" onclick="loginAdmin()">Masuk sebagai Admin</div>
+        </div>
+        <div style="text-align:center;font-size:11px;color:#185fa5;cursor:pointer;margin-top:4px"
+          onclick="openModal('modal-reset-pw')">Lupa password?</div>
+      </div>
+
+      <!-- User / Alumni Section -->
+      <div id="form-user" style="display:none; text-align: center; padding: 10px 0;">
+        <p style="font-size: 11px; color: var(--muted); margin-bottom: 15px;">Silakan masuk ke Beranda untuk melihat lowongan kerja terbaru.</p>
+        <div style="margin-bottom:12px">
+          <a href="user/home.html" class="btn btn-primary btn-block" style="background: var(--text); color: #fff;">Lihat Beranda (tanpa login)</a>
+        </div>
+        <div style="font-size:11px; color:var(--muted);">
+          Atau <a href="user/login.html" style="color:#185fa5; font-weight:600; text-decoration: none;">Masuk ke akun</a> jika sudah punya.
+        </div>
+        <div style="margin-top: 8px; font-size:11px; color:var(--muted);">
+          Belum punya akun? <a href="user/register.html" style="color:#185fa5; font-weight:600; text-decoration: none;">Daftar sekarang</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESET PASSWORD -->
+  <div class="modal-overlay" id="modal-reset-pw">
+    <div class="modal-box modal-sm">
+      <div class="modal-header">
+        <div class="modal-title">Reset Password</div>
+        <div class="modal-close" onclick="closeModal('modal-reset-pw')"><i data-lucide="x" style="width:14px;height:14px"></i></div>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Masukkan email Anda. Link reset akan dikirim
+          otomatis ke email terdaftar.</div>
+        <div class="form-row"><label class="form-label">Email</label><input class="form-input"
+            placeholder="email@gmail.com"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="btn" onclick="closeModal('modal-reset-pw')">Batal</div>
+        <div class="btn btn-primary" onclick="closeModal('modal-reset-pw')">Kirim Link Reset</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeTab = 'admin';
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById('form-admin').style.display = tab === 'admin' ? 'block' : 'none';
+      document.getElementById('form-user').style.display = tab === 'user' ? 'block' : 'none';
+      document.getElementById('tab-admin').style.cssText = tab === 'admin'
+        ? 'flex:1;padding:8px;font-size:12px;font-weight:600;border:none;cursor:pointer;background:#185fa5;color:#fff'
+        : 'flex:1;padding:8px;font-size:12px;font-weight:600;border:none;cursor:pointer;background:#fff;color:var(--muted)';
+      document.getElementById('tab-user').style.cssText = tab === 'user'
+        ? 'flex:1;padding:8px;font-size:12px;font-weight:600;border:none;cursor:pointer;background:#185fa5;color:#fff'
+        : 'flex:1;padding:8px;font-size:12px;font-weight:600;border:none;cursor:pointer;background:#fff;color:var(--muted)';
+    }
+
+    function loginAdmin() {
+      sessionStorage.setItem('adminLoggedIn', '1');
+      window.location.href = 'admin/dashboard.html';
+    }
+
+    function loginUser() {
+      sessionStorage.setItem('userLoggedIn', '1');
+      window.location.href = 'user/home.html';
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('active'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+    document.querySelectorAll('.modal-overlay').forEach(o => {
+      o.addEventListener('click', function (e) { if (e.target === this) closeModal(this.id); });
+    });
+
+    // Inject Lucide
+    (function() {
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/lucide@latest';
+      script.onload = () => {
+        lucide.createIcons();
+        const observer = new MutationObserver(() => lucide.createIcons());
+        observer.observe(document.body, { childList: true, subtree: true });
+      };
+      document.head.appendChild(script);
+    })();
+  </script>
+</body>
+
+</html>

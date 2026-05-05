@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mitra Industri — Telkom Career Hub</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <div id="user-app" style="display:flex;flex-direction:column;min-height:100vh;width:100%">
+    <div id="navbar-placeholder"></div>
+
+    <div class="public-content">
+      <div class="page-container">
+        <div style="font-size:13px;font-weight:700;margin-bottom:12px">Mitra Industri SMK Telkom</div>
+        <div class="grid-3">
+          <div class="card" onclick="return guardNav(event, 'detail-mitra.html', this)" style="display:flex; flex-direction:column; justify-content:space-between; cursor:pointer;">
+            <div>
+              <div class="card-title" style="margin-bottom:4px">PT Telkom Indonesia</div>
+              <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Telekomunikasi · Mitra Resmi</div>
+            </div>
+          </div>
+          <div class="card" onclick="return guardNav(event, 'detail-mitra.html', this)" style="display:flex; flex-direction:column; justify-content:space-between; cursor:pointer;">
+            <div>
+              <div class="card-title" style="margin-bottom:4px">PT Indosat Ooredoo</div>
+              <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Telekomunikasi · Mitra Resmi</div>
+            </div>
+          </div>
+          <div class="card" onclick="return guardNav(event, 'detail-mitra.html', this)" style="display:flex; flex-direction:column; justify-content:space-between; cursor:pointer;">
+            <div>
+              <div class="card-title" style="margin-bottom:4px">CV Kreatif Nusantara</div>
+              <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Desain Kreatif</div>
+            </div>
+          </div>
+          <div class="card" onclick="return guardNav(event, 'detail-mitra.html', this)" style="display:flex; flex-direction:column; justify-content:space-between; cursor:pointer;">
+            <div>
+              <div class="card-title" style="margin-bottom:4px">PT Multipolar Technology</div>
+              <div style="font-size:11px;color:var(--muted);margin-bottom:10px">IT &amp; Solusi Digital · Mitra Resmi</div>
+            </div>
+          </div>
+          <div class="card" onclick="return guardNav(event, 'detail-mitra.html', this)" style="display:flex; flex-direction:column; justify-content:space-between; cursor:pointer;">
+            <div>
+              <div class="card-title" style="margin-bottom:4px">Studio Kreatif Bandung</div>
+              <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Animasi &amp; Motion</div>
+            </div>
+          </div>
+          <div class="card" onclick="return guardNav(event, 'detail-mitra.html', this)" style="display:flex; flex-direction:column; justify-content:space-between; cursor:pointer;">
+            <div>
+              <div class="card-title" style="margin-bottom:4px">Agency XYZ</div>
+              <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Desain Grafis &amp; Branding</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+  </div>
+
+  <script src="nav.js"></script>
+  <script>
+    renderUserNav('mitra');
+    renderUserFooter();
+  </script>
+</body>
+
+</html>

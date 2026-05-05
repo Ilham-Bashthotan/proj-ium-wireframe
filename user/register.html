@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar - Telkom Career Hub</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .reg-step { display: none; }
+    .reg-step.active { display: block; }
+    .step-indicator { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; }
+    .step-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+    .step-dot.active { background: var(--text); }
+  </style>
+</head>
+<body style="display:flex; align-items:center; justify-content:center; min-height:100vh; background: #eee; padding: 20px;">
+  
+  <div class="login-card" style="width: 100%; max-width: 450px;">
+    <div class="register-head">
+      <div class="logo-icon" style="width:50px;height:50px;margin:0 auto 15px; border-radius: 12px; font-size: 16px;">TCH</div>
+      <h2 style="font-size: 18px; font-weight: 700;">Daftar Akun Baru</h2>
+      <p id="step-title" style="font-size: 12px; color: var(--muted); margin-top: 4px;">Lengkapi data diri Anda (Langkah 1/3)</p>
+    </div>
+
+    <div class="step-indicator">
+      <div class="step-dot active" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
+      <div class="step-dot" id="dot-3"></div>
+    </div>
+
+    <form id="reg-form" onsubmit="handleRegister(event)">
+      <!-- Step 1: Data Utama -->
+      <div class="reg-step active" id="step-1">
+        <div class="form-row">
+          <label class="form-label">Nama Lengkap</label>
+          <input type="text" class="form-input" placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Email Pribadi</label>
+          <input type="email" class="form-input" placeholder="email@example.com">
+        </div>
+        <div class="form-row">
+          <label class="form-label">No. HP</label>
+          <input type="text" class="form-input" placeholder="08xxxxxxxxxx">
+        </div>
+      </div>
+
+      <!-- Step 2: Status Alumni -->
+      <div class="reg-step" id="step-2">
+        <div class="form-row">
+          <label class="form-label">Alumni SMK Telkom?</label>
+          <select class="form-select">
+            <option>Ya</option>
+            <option>Tidak</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Status Pekerjaan</label>
+          <select class="form-select">
+            <option>Belum Bekerja</option>
+            <option>Sedang Bekerja</option>
+            <option>Wirausaha</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Perusahaan Terakhir (Opsional)</label>
+          <input type="text" class="form-input" placeholder="Nama perusahaan">
+        </div>
+      </div>
+
+      <!-- Step 3: Akun Login -->
+      <div class="reg-step" id="step-3">
+        <div class="form-row">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" placeholder="••••••••">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Konfirmasi Password</label>
+          <input type="password" class="form-input" placeholder="••••••••">
+        </div>
+        <div style="font-size: 11px; color: var(--muted); margin-bottom: 15px;">
+          Dengan mendaftar, Anda menyetujui syarat dan ketentuan yang berlaku di Telkom Career Hub.
+        </div>
+      </div>
+      
+      <div style="display:flex; gap:8px; margin-top: 20px;">
+        <button type="button" id="btn-prev" class="btn" style="display:none; flex:1" onclick="changeStep(-1)">Sebelumnya</button>
+        <button type="button" id="btn-next" class="btn btn-primary" style="flex:2; background: var(--text); color: #fff;" onclick="changeStep(1)">Berikutnya</button>
+      </div>
+    </form>
+
+    <div style="text-align:center; margin-top: 20px; font-size: 12px;">
+      Sudah punya akun? <a href="login.html" style="color: #185fa5; font-weight: 700; text-decoration: none;">Masuk di sini</a>
+    </div>
+    
+    <div style="text-align:center; margin-top: 20px;">
+      <a href="home.html" style="font-size: 11px; color: var(--muted); text-decoration: none;">&larr; Kembali ke Beranda</a>
+    </div>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    const titles = [
+      "Lengkapi data diri Anda (Langkah 1/3)",
+      "Status Alumni & Pekerjaan (Langkah 2/3)",
+      "Buat Akun Login (Langkah 3/3)"
+    ];
+
+    function changeStep(dir) {
+      if (dir === 1 && currentStep === 3) {
+        handleRegister();
+        return;
+      }
+
+      // Hide current
+      document.getElementById('step-' + currentStep).classList.remove('active');
+      document.getElementById('dot-' + currentStep).classList.remove('active');
+
+      currentStep += dir;
+
+      // Show new
+      document.getElementById('step-' + currentStep).classList.add('active');
+      document.getElementById('dot-' + currentStep).classList.add('active');
+      document.getElementById('step-title').textContent = titles[currentStep - 1];
+
+      // Update buttons
+      document.getElementById('btn-prev').style.display = currentStep > 1 ? 'block' : 'none';
+      document.getElementById('btn-next').textContent = currentStep === 3 ? 'Daftar Sekarang' : 'Berikutnya';
+    }
+
+    function handleRegister() {
+      sessionStorage.setItem('userLoggedIn', '1');
+      window.location.href = 'home.html';
+    }
+  </script>
+</body>
+</html>
